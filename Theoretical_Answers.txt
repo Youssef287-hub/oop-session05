@@ -1,0 +1,46 @@
+Assignment 05 - Theoretical Questions
+
+Q1
+a) The reference is copied, so both variables point to the same object in the heap.
+b) No. There is still one object with two references, so a change made through one
+   variable is seen through the other.
+c) Copying the reference gives another way to reach the same object.
+   Copying the object creates a new object with the same data.
+
+Q2
+a) A new object where the fields are copied as they are.
+b) A new object where the referenced objects are also copied.
+c) Only their references are copied, so the original and the copy share them.
+d) New objects are created for them, so the copy is independent.
+   (Immutable types like string can be shared safely.)
+e) Duplicating a shipment to send it to another address: changing the new address
+   must not change the address of the old shipment.
+
+Q3
+a) A static field belongs to the class itself and there is only one copy shared by
+   all objects. An instance field has a separate value in every object.
+b) A static method is called using the class name. It can't access instance members
+   directly because it has no "this". It needs an object reference to do that.
+c) A constructor that initializes static data. It has no access modifier and no
+   parameters. The runtime calls it automatically, only once, before the first object
+   is created or any static member is used.
+d) A class that contains only static members. We can't create an object from it and
+   we can't inherit from it.
+
+Q4
+a) A static method that can be called as if it was an instance method of a type,
+   without changing that type.
+b) this
+c) Inside a static, non-generic, top-level (not nested) class.
+d) No. It can only use the members that are accessible from outside the class.
+
+Q5
+a) A class whose definition is split into more than one part using the partial
+   keyword. The compiler combines them into one class.
+b) To organize a big class, to let more than one developer work on it, or to keep
+   generated code separate from hand written code.
+c) A method declared in one part of a partial class that can be implemented in
+   another part.
+d) For a partial method like ours (void, no access modifier), the compiler removes
+   the declaration and all calls to it, so there is no error. Partial methods that
+   have an access modifier must have an implementation.
